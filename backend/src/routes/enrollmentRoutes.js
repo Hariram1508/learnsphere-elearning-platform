@@ -1,8 +1,20 @@
 import { Router } from "express";
-import { enroll, myEnrollments, updateProgress } from "../controllers/enrollmentController.js";
-import { allowRoles, protect } from "../middleware/auth.js";
+import {
+  enroll,
+  getCertificate,
+  myEnrollments,
+  submitQuiz,
+  updateProgress,
+  verifyCertificate
+} from "../controllers/enrollmentController.js";
+import { protect } from "../middleware/auth.js";
+
 const router = Router();
-router.get("/my", protect, allowRoles("student", "admin"), myEnrollments);
-router.post("/:courseId", protect, allowRoles("student", "admin"), enroll);
-router.patch("/:courseId/progress", protect, allowRoles("student", "admin"), updateProgress);
+router.get("/certificates/verify/:certificateId", verifyCertificate);
+router.get("/my", protect, myEnrollments);
+router.post("/:courseId", protect, enroll);
+router.patch("/:courseId/progress", protect, updateProgress);
+router.post("/:courseId/quiz", protect, submitQuiz);
+router.get("/:courseId/certificate", protect, getCertificate);
+
 export default router;
