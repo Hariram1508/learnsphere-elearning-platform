@@ -1,4 +1,5 @@
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+const rawApi = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api").trim().replace(/\/+$/, "");
+const API = rawApi.endsWith("/api") ? rawApi : `${rawApi}/api`;
 export const AUTH_EVENT = "learnsphere-auth-change";
 
 export const CATEGORIES = ["All", "Development", "Design", "Data Science", "Business", "Marketing"];
